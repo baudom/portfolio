@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@media print {
+  body,
+  main {
+    overflow: visible !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 :root {
   --background: #283c5f;
   --foreground: #ddd;
@@ -15,11 +29,10 @@
 body {
   color: var(--foreground);
   background: var(--background);
+  overflow-x: clip;
   @apply font-sans text-base;
 
   main {
-    overflow: hidden;
-
     ::selection {
       background: none;
       text-shadow: 1px 1px 2px var(--color-secondary);
@@ -28,7 +41,7 @@ body {
 }
 
 h3 {
-  @apply text-2xl font-black leading-tight text-black;
+  @apply text-2xl font-black leading-tight text-background;
 }
 
 cite::before {
@@ -59,64 +72,40 @@ cite::after {
 
 @layer utilities {
   .text-card-heading {
-    @apply text-black;
-  }
-
-  .text-card-body {
-    @apply text-gray-600;
-  }
-
-  .text-muted {
-    @apply text-gray-500;
+    @apply text-background;
   }
 
   .text-card-highlight {
-    @apply text-gray-700;
+    color: color-mix(in srgb, var(--background) 90%, transparent);
   }
 
-  .text-watermark {
-    @apply text-white/50;
+  .text-card-body {
+    color: color-mix(in srgb, var(--background) 80%, transparent);
+  }
+
+  .text-muted {
+    color: color-mix(in srgb, var(--background) 75%, transparent);
   }
 
   /* Backgrounds */
   .bg-glass {
-    @apply bg-white/30;
-  }
-
-  .bg-glass-hover {
-    @apply bg-white/60;
-  }
-
-  .bg-glass-panel {
-    @apply bg-white/10;
+    background-color: color-mix(in srgb, var(--background) 5%, transparent);
   }
 
   .bg-tag {
-    @apply bg-gray-100;
+    background-color: color-mix(in srgb, var(--background) 5%, transparent);
   }
 
   /* Borders */
-  .border-highlight {
-    @apply border-white;
-  }
-
   .border-glass {
-    @apply border-white/40;
-  }
-
-  .bg-secondary {
-    background-color: var(--color-secondary);
-  }
-
-  .text-secondary {
-    color: var(--color-secondary);
+    border-color: color-mix(in srgb, var(--background) 10%, transparent);
   }
 
   .skewed {
-    @apply skew-x-1 md:skew-x-3;
+    @apply skew-x-0 md:skew-x-3;
   }
 
   .skewed-reverse {
-    @apply -skew-x-1 md:-skew-x-3;
+    @apply skew-x-0 md:-skew-x-3;
   }
 }

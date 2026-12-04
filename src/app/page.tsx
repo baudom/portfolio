@@ -6,10 +6,10 @@ import ProjectsSection from "@/components/Sections/Projects";
 import NavigationButtons from "@/components/NavigationButtons";
 
 const Page: FC = () => (
-  <div className="flex flex-col gap-12">
+  <div className="flex flex-col">
     <AboutSection />
-    <SkillsSection />
     <ExperienceSection />
+    <SkillsSection />
     <ProjectsSection />
     <NavigationButtons />
   </div>

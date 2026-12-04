@@ -4,31 +4,37 @@ import { WithChildren, WithClassName } from "@/types/react";
 import { cn } from "@/utils/tailwind";
 import Title, { TitleProps } from "@/components/Title";
 
+export const SECTION_WIDTH_CLASSES = "w-11/12 md:w-9/12";
+
 type SectionContainerProps = WithChildren &
   WithClassName & {
     id: AnchorType;
     title?: TitleProps;
   };
 
-const WIDTH_CLASSES = "w-11/12 md:w-9/12";
-// NOTE: keep ~aligned with Carousel width
-
 const SectionContainer: FC<SectionContainerProps> = ({
   id,
   className,
   children,
   title,
-}) => (
-  <section
-    id={id.replace("#", "")}
-    className={cn(
-      "flex flex-col min-h-screen items-center justify-center",
-      className,
-    )}
-  >
-    <div className={WIDTH_CLASSES}>{title ? <Title {...title} /> : null}</div>
-    <div className={WIDTH_CLASSES}>{children}</div>
-  </section>
-);
+}) => {
+  return (
+    <section
+      id={id.replace("#", "") || "start"}
+      className={cn(
+        "flex flex-col min-h-screen items-center justify-center py-12 md:py-20",
+        className,
+      )}
+    >
+      {title ? (
+        <div className={SECTION_WIDTH_CLASSES}>
+          <Title {...title} />
+        </div>
+      ) : null}
+
+      <div className={SECTION_WIDTH_CLASSES}>{children}</div>
+    </section>
+  );
+};
 
 export default SectionContainer;

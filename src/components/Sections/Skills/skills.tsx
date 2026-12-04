@@ -8,7 +8,7 @@ import {
   IconProps,
   IconServer,
 } from "@tabler/icons-react";
-import { ForwardRefExoticComponent, ReactElement } from "react";
+import { ForwardRefExoticComponent } from "react";
 import {
   IconType,
   SiCypress,
@@ -76,7 +76,7 @@ export type SkillCategory = {
   title: string;
   headline: string;
   skills: BrandTagType[];
-  description: ReactElement;
+  description: string;
 };
 
 const frontendSkills: BrandTagType[] = [
@@ -134,50 +134,24 @@ const skillCategories: SkillCategory[] = [
     title: "Frontend",
     headline: "User Interfaces & Experience",
     skills: frontendSkills,
-    description: (
-      <>
-        <b>Skizzieren, Pixel schubsen</b> und Daten aufbereiten ist das eine,
-        das <b>Gesamtpaket</b> dem Benutzer aber auch in einer&nbsp;
-        <b>intuitiven und modernen</b> Benutzeroberfläche darzustellen das
-        andere - Hier kann ich meiner <b>Kreativität vollen Lauf</b>
-        &nbsp; lassen.
-      </>
-    ),
+    description:
+      "**Skizzieren, Pixel schubsen** und Daten aufbereiten ist das eine, das **Gesamtpaket** dem Benutzer aber auch in einer **intuitiven und modernen** Benutzeroberfläche darzustellen das andere - Hier kann ich meiner **Kreativität vollen Lauf** lassen.",
   },
   {
     icon: IconServer,
     title: "Backend",
     headline: "Business Logic & Data",
     skills: backendSkills,
-    description: (
-      <>
-        <b>Wie es unter der Haube aussieht?</b> Gerade in der
-        Backend-Entwicklung sehe ich die&nbsp;
-        <b>Herausforderung in Spezial-Logik</b> für&nbsp;
-        <b>individuelle Anwendungsfälle</b>, zugleich <b>performant</b>
-        &nbsp;auf allen Ebenen!
-      </>
-    ),
+    description:
+      "**Wie es unter der Haube aussieht?** Gerade in der Backend-Entwicklung sehe ich die **Herausforderung in Spezial-Logik** für **individuelle Anwendungsfälle**, zugleich **performant** auf allen Ebenen!",
   },
   {
     icon: IconCloud,
     title: "DevOps & More",
     headline: "Automation & Infrastructure",
     skills: devopsSkills,
-    description: (
-      <>
-        Der Weg von <b>lokaler Spielwiese</b> bis hin zur&nbsp;
-        <b>automatisierten und skalierten Anwendung</b> fasziniert mich täglich
-        aufs Neue - Begriffe wie&nbsp;
-        <cite className="font-bold">Work&#39;s on my machine</cite> und &nbsp;
-        <cite>localhost</cite> gehören schon längst der Vergangenheit an.
-        <br />
-        Die <b>Integration von weiterem Tooling</b> rundet für mich das
-        Gesamtergebnis ab.
-        <br /> <br />
-        <code>#HätteManIn5MinutenManuellMachenKönnen #SelfHosted</code>
-      </>
-    ),
+    description:
+      "Der Weg von **lokaler Spielwiese** bis hin zur **automatisierten und skalierten Anwendung** fasziniert mich täglich aufs Neue - Begriffe wie ***Works on my machine*** und *localhost* gehören schon längst der Vergangenheit an.\nDie **Integration von weiterem Tooling** rundet für mich das Gesamtergebnis ab.",
   },
 ];
 

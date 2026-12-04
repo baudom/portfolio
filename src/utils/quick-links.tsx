@@ -8,9 +8,9 @@ import {
 import {
   IconBriefcase,
   IconCode,
-  IconHome,
   IconProps,
   IconRocket,
+  IconUser,
 } from "@tabler/icons-react";
 import { ForwardRefExoticComponent } from "react";
 
@@ -22,19 +22,19 @@ type QuickLinkItem = {
 
 const quickLinks: QuickLinkItem[] = [
   {
-    title: "Start",
+    title: "Profil",
     anchor: ANCHOR_START,
-    icon: IconHome,
-  },
-  {
-    title: "Skills",
-    anchor: ANCHOR_SKILLS,
-    icon: IconCode,
+    icon: IconUser,
   },
   {
     title: "Erfahrung",
     anchor: ANCHOR_EXPERIENCE,
     icon: IconBriefcase,
+  },
+  {
+    title: "Skills",
+    anchor: ANCHOR_SKILLS,
+    icon: IconCode,
   },
   {
     title: "Projekte",

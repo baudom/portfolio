@@ -10,6 +10,12 @@ export function useOnScreen(
   const [isIntersecting, setIntersecting] = useState(false);
 
   useEffect(() => {
+    const handleBeforePrint = () => {
+      setIntersecting(true);
+    };
+
+    window.addEventListener("beforeprint", handleBeforePrint);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -32,6 +38,7 @@ export function useOnScreen(
     }
 
     return () => {
+      window.removeEventListener("beforeprint", handleBeforePrint);
       if (currentRef) {
         observer.unobserve(currentRef);
       }
