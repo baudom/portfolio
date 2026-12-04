@@ -1,3 +1,20 @@
+## [1.1.0](https://github.com/baudom/portfolio/compare/v1.0.5...v1.1.0) (2026-12-04)
+
+### 🚀 Features
+
+* add duello project card ([3f62ca6](https://github.com/baudom/portfolio/commit/3f62ca6e4a68bc520440f9b2936e1ca3742ae2c2))
+* Overhaul UI, add senior position ([3a926bb](https://github.com/baudom/portfolio/commit/3a926bbae7d765731d195de6be4bf95d05ae47a9))
+
+### ⚒️ Refactoring
+
+* Update SEO information ([9d17c18](https://github.com/baudom/portfolio/commit/9d17c182ebdabe7456e28e497b233a9e4fdcfdc3))
+* update skills ([c6be654](https://github.com/baudom/portfolio/commit/c6be65425ad7541032b9e95f87de99b023a8e622))
+
+### 🏗️ Build System
+
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 in the npm_and_yarn group across 1 directory ([#32](https://github.com/baudom/portfolio/issues/32)) ([bef98aa](https://github.com/baudom/portfolio/commit/bef98aa5ca4f16b6c278edb3c6f7a1fd809bb29f))
+* **deps:** bump next from 16.4.3 to 16.4.5 in the npm_and_yarn group across 1 directory ([#31](https://github.com/baudom/portfolio/issues/31)) ([b627291](https://github.com/baudom/portfolio/commit/b627291157cc668da74ac29f3d915fc262149aa7))
+
 ## [1.0.5](https://github.com/baudom/portfolio/compare/v1.0.4...v1.0.5) (2026-10-28)
 
 ### 🏗️ Build System
