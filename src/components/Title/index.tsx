@@ -28,6 +28,8 @@ const Title: FC<TitleProps> = ({ title, anchor, className, marginBottom }) => {
       <Link
         href={anchor}
         target="_self"
+        unstyled
+        className="inline-block rounded-sm transition-colors duration-200 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
       >
         <h2 className="text-5xl md:text-6xl font-black tracking-wider uppercase">
           {title}

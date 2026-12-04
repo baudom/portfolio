@@ -1,5 +1,4 @@
 import { FC } from "react";
-import { BASE_ANIMATIONS } from "@/utils/animations";
 import Link from "@/components/Link";
 import { WithChildren, WithClassName, WithOnClick } from "@/types/react";
 import { cn } from "@/utils/tailwind";
@@ -18,26 +17,42 @@ const IconButton: FC<IconButtonProps> = ({
   className,
   children,
 }) => {
+  const combinedClasses = cn(
+    "p-1.5 -m-1.5 rounded-xl skewed border-2 border-transparent hover:border-secondary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-foreground transition-all duration-200 cursor-pointer inline-flex items-center justify-center",
+    className,
+  );
+
+  const content = (
+    <span className="skewed-reverse inline-flex items-center justify-center">
+      {children}
+    </span>
+  );
+
   if (href) {
     return (
       <Link
         title={name}
+        ariaLabel={name}
         href={href}
-        className={cn(BASE_ANIMATIONS, className)}
+        target={href.startsWith("mailto:") ? "_self" : "_blank"}
+        className={combinedClasses}
         onClick={onClick}
+        unstyled
       >
-        {children}
+        {content}
       </Link>
     );
   }
 
   return (
     <button
+      type="button"
       title={name}
-      className={cn(BASE_ANIMATIONS, className)}
+      aria-label={name}
+      className={combinedClasses}
       onClick={onClick}
     >
-      {children}
+      {content}
     </button>
   );
 };

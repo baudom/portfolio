@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import {
-  Bitter as Serif,
-  Fira_Code as Code,
-  Open_Sans as Sans,
+  Google_Sans as Sans,
+  Google_Sans_Code as Code,
 } from "next/font/google";
 import "./globals.css";
 import { FC } from "react";
@@ -11,33 +10,29 @@ import { WithChildren } from "@/types/react";
 import quickLinks from "@/utils/quick-links";
 
 const sansFont = Sans({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--font-sans",
 });
 
 const monoFont = Code({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--font-mono",
 });
 
-const serifFont = Serif({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-serif",
-});
-
 export async function generateMetadata(): Promise<Metadata> {
   const name = "Dominik Baurecht",
-    title = `Dominik Baurecht | Full-Stack Software Entwickler`,
+    title = `Dominik Baurecht | Senior Full-Stack Software Entwickler`,
     description =
-      "Portfolio von Dominik Baurecht - Full-Stack Software-Entwickler aus Augsburg mit Fokus auf React, ASP.NET, Java und DevOps.",
+      "Portfolio von Dominik Baurecht - Senior Full-Stack Software-Entwickler aus Augsburg mit Fokus auf React, ASP.NET, Java und DevOps.",
     descriptionShort =
       "Portfolio von Dominik Baurecht - Full-Stack Entwicklung & DevOps.";
 
+  const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.baudom.de";
+
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_URL),
+    metadataBase: new URL(siteUrl),
     title: {
       default: title,
       template: `%s | ${name}`, // for any other upcoming sub paths
@@ -84,12 +79,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.baudom.de";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Dominik Baurecht",
-  jobTitle: "Full-Stack Software Entwickler",
-  url: process.env.NEXT_PUBLIC_URL,
+  jobTitle: "Senior Full-Stack Software Entwickler",
+  url: siteUrl,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Augsburg",
@@ -109,7 +106,7 @@ const itemListJsonLd = {
     "@type": "ListItem",
     position: index + 1,
     name: link.title,
-    url: process.env.NEXT_PUBLIC_URL + link.anchor,
+    url: siteUrl + link.anchor,
   })),
 };
 
@@ -133,7 +130,7 @@ const RootLayout: FC<WithChildren> = ({ children }) => {
         />
       </head>
       <body
-        className={`${sansFont.variable} ${monoFont.variable} ${serifFont.variable} antialiased`}
+        className={`${sansFont.variable} ${monoFont.variable} antialiased flex flex-col min-h-screen bg-background text-foreground`}
       >
         <script
           type="application/ld+json"
@@ -141,7 +138,7 @@ const RootLayout: FC<WithChildren> = ({ children }) => {
             __html: JSON.stringify([jsonLd, itemListJsonLd]),
           }}
         />
-        <main>{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

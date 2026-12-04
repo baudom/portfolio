@@ -6,7 +6,7 @@ type DiagonalScrollProps = {
 };
 
 const IconGrid: FC<{ skills: BrandTagType[] }> = ({ skills }) => {
-  const gridSkills: BrandTagType[] = [];
+  const gridSkills: { id: string; skill: BrandTagType }[] = [];
   let gridSize = 3;
 
   if (skills.length > 0) {
@@ -15,30 +15,25 @@ const IconGrid: FC<{ skills: BrandTagType[] }> = ({ skills }) => {
 
     const repeatCount = Math.ceil(minItems / skills.length);
     for (let i = 0; i < repeatCount; i++) {
-      gridSkills.push(...skills);
-    }
-
-    while (gridSkills.length < minItems) {
-      gridSkills.push(...skills);
-    }
-
-    if (gridSkills.length > minItems) {
-      gridSkills.length = minItems;
+      for (const skill of skills) {
+        if (gridSkills.length >= minItems) break;
+        gridSkills.push({ id: `${skill.name}-${i}`, skill });
+      }
     }
   }
 
   return (
     <div
-      className="grid gap-4 p-2 w-full h-full opacity-40"
+      className="grid gap-4 p-2 w-full h-full opacity-30"
       style={{
         gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))`,
         gridTemplateRows: `repeat(${gridSize}, minmax(0, 1fr))`,
       }}
     >
-      {gridSkills.map((skill) => {
+      {gridSkills.map(({ id, skill }) => {
         return (
           <div
-            key={`${skill.name}-${Math.random()}`}
+            key={id}
             className="flex flex-col items-center justify-center skewed-reverse"
           >
             {skill.icon && (
@@ -59,14 +54,16 @@ const IconGrid: FC<{ skills: BrandTagType[] }> = ({ skills }) => {
 
 const DiagonalScroll: FC<DiagonalScrollProps> = ({ skills }) => {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 overflow-hidden pointer-events-none select-none"
+    >
       <div className="absolute inset-0 z-10 bg-gradient-to-b from-foreground via-transparent to-foreground opacity-75" />
 
-      <div className="absolute inset-0 w-[300%] h-[300%] -left-[100%] -top-[100%] flex flex-col motion-safe:animate-diagonal-scroll">
-        {new Array(3).fill("").map((_, row) => (
+      <div className="print:!hidden absolute inset-0 w-[300%] h-[300%] -left-[100%] -top-[100%] flex flex-col motion-safe:animate-diagonal-scroll">
+        {[0, 1, 2].map((row) => (
           <div
-            /* eslint-disable-next-line react/no-array-index-key */
-            key={row}
+            key={`row-${row}`}
             className="flex w-full h-1/3"
           >
             <div className="w-1/3 h-full">
@@ -80,6 +77,10 @@ const DiagonalScroll: FC<DiagonalScrollProps> = ({ skills }) => {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="hidden print:!block absolute inset-0 w-full h-full">
+        <IconGrid skills={skills} />
       </div>
     </div>
   );
