@@ -17,13 +17,20 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 import {
+  SiBetterauth,
   SiDotnetHex,
   SiGithub,
   SiGithubHex,
   SiGitlab,
   SiGitlabHex,
+  SiHeroui,
+  SiHerouiHex,
   SiI18next,
   SiI18nextHex,
+  SiPostgresql,
+  SiPostgresqlHex,
+  SiPwa,
+  SiPwaHex,
 } from "@icons-pack/react-simple-icons";
 import {
   BrandTagType,
@@ -51,6 +58,56 @@ export type ProjectItem = {
 };
 
 const projects: ProjectItem[] = [
+  {
+    id: "duello",
+    title: "duello",
+    icon: (
+      <Image
+        alt="Logo von duello"
+        src="/images/duello.png"
+        width={32}
+        height={32}
+      />
+    ),
+    links: [
+      {
+        title: "Website",
+        icon: IconWorld,
+        href: "https://duello-dev.baudom.de?utm_source=baudom.de&utm_medium=website&utm_campaign=advertise",
+      },
+    ],
+    tags: [
+      nextJsTag,
+      typescriptTag,
+      tailwindCssTag,
+      {
+        name: "HeroUI",
+        icon: SiHeroui,
+        color: SiHerouiHex,
+      },
+      {
+        name: "Better Auth",
+        icon: SiBetterauth,
+        color: "#000000",
+      },
+      {
+        name: "PostgreSQL",
+        icon: SiPostgresql,
+        color: SiPostgresqlHex,
+      },
+      {
+        name: "PWA",
+        icon: SiPwa,
+        color: SiPwaHex,
+      },
+    ],
+    highlights: [
+      "**Modulare, generische Vereinsverwaltung** – flexibel erweiterbar bis zum **Mehrspartenverein**",
+      "**Schützendatenauswertung** mit **DISAG**-Integration sowie **erweiterte Management-Funktionen** für Schützenvereine",
+      "Moderne Authentifizierung mit **Better Auth** inkl. **Passkey-Support**",
+      "Installierbar als **PWA** mit **Dark/Light Mode** für die mobile Nutzung im Vereinsalltag",
+    ],
+  },
   {
     id: "easytank",
     title: "easytank",
